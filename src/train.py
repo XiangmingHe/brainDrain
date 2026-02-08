@@ -1,15 +1,20 @@
 import pandas as pd
 import numpy as np
 import os
+import sys
 import warnings
 import matplotlib.pyplot as plt
 import seaborn as sns
 from datetime import datetime
+
+# 添加项目根目录到Python路径
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from sklearn.model_selection import train_test_split, GridSearchCV
 from sklearn.preprocessing import StandardScaler, OneHotEncoder, PolynomialFeatures
 from sklearn.compose import ColumnTransformer
 from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import accuracy_score, f1_score, confusion_matrix
+from sklearn.metrics import accuracy_score, f1_score, confusion_matrix, precision_score, recall_score, roc_auc_score, classification_report
 from imblearn.over_sampling import SMOTE
 from lightgbm import LGBMClassifier
 from xgboost import XGBClassifier
@@ -152,6 +157,7 @@ grid_lgb = GridSearchCV(lgb, param_grid_lgb, cv=3, scoring='f1', n_jobs=-1)
 grid_lgb.fit(X_bal, y_bal)
 best_lgb = grid_lgb.best_estimator_
 logger.info(f"Best LGB Params: {grid_lgb.best_params_}")
+logger.info(f"LGB Best CV Score: {grid_lgb.best_score_:.4f}")
 
 param_grid_xgb = {
     'n_estimators': [100, 200],
@@ -163,8 +169,49 @@ grid_xgb = GridSearchCV(xgb, param_grid_xgb, cv=3, scoring='f1', n_jobs=-1)
 grid_xgb.fit(X_bal, y_bal)
 best_xgb = grid_xgb.best_estimator_
 logger.info(f"Best XGB Params: {grid_xgb.best_params_}")
+logger.info(f"XGB Best CV Score: {grid_xgb.best_score_:.4f}")
 
 lr = LogisticRegression(max_iter=1000, class_weight='balanced', random_state=42)
+
+# ============================= 6.1 单个模型评估 =============================
+logger.info("\n" + "="*60 + "\nINDIVIDUAL MODEL EVALUATION\n" + "="*60)
+
+# LightGBM评估
+y_pred_lgb = best_lgb.predict(X_test_processed)
+y_prob_lgb = best_lgb.predict_proba(X_test_processed)[:, 1]
+logger.info("\n--- LightGBM Model Evaluation ---")
+logger.info(f"Accuracy: {accuracy_score(y_test, y_pred_lgb):.4f}")
+logger.info(f"Precision: {precision_score(y_test, y_pred_lgb):.4f}")
+logger.info(f"Recall: {recall_score(y_test, y_pred_lgb):.4f}")
+logger.info(f"F1 Score: {f1_score(y_test, y_pred_lgb):.4f}")
+logger.info(f"ROC AUC: {roc_auc_score(y_test, y_prob_lgb):.4f}")
+logger.info("\nClassification Report:")
+logger.info(classification_report(y_test, y_pred_lgb))
+
+# XGBoost评估
+y_pred_xgb = best_xgb.predict(X_test_processed)
+y_prob_xgb = best_xgb.predict_proba(X_test_processed)[:, 1]
+logger.info("\n--- XGBoost Model Evaluation ---")
+logger.info(f"Accuracy: {accuracy_score(y_test, y_pred_xgb):.4f}")
+logger.info(f"Precision: {precision_score(y_test, y_pred_xgb):.4f}")
+logger.info(f"Recall: {recall_score(y_test, y_pred_xgb):.4f}")
+logger.info(f"F1 Score: {f1_score(y_test, y_pred_xgb):.4f}")
+logger.info(f"ROC AUC: {roc_auc_score(y_test, y_prob_xgb):.4f}")
+logger.info("\nClassification Report:")
+logger.info(classification_report(y_test, y_pred_xgb))
+
+# Logistic Regression评估
+lr.fit(X_bal, y_bal)
+y_pred_lr = lr.predict(X_test_processed)
+y_prob_lr = lr.predict_proba(X_test_processed)[:, 1]
+logger.info("\n--- Logistic Regression Model Evaluation ---")
+logger.info(f"Accuracy: {accuracy_score(y_test, y_pred_lr):.4f}")
+logger.info(f"Precision: {precision_score(y_test, y_pred_lr):.4f}")
+logger.info(f"Recall: {recall_score(y_test, y_pred_lr):.4f}")
+logger.info(f"F1 Score: {f1_score(y_test, y_pred_lr):.4f}")
+logger.info(f"ROC AUC: {roc_auc_score(y_test, y_prob_lr):.4f}")
+logger.info("\nClassification Report:")
+logger.info(classification_report(y_test, y_pred_lr))
 
 # ============================= 7. 集成模型 =============================
 ensemble = VotingClassifier(
@@ -192,6 +239,34 @@ logger.info(f"Best Threshold (F1): {best_thr:.3f} | Val F1: {best_f1:.4f}")
 y_prob_test = ensemble.predict_proba(X_test_processed)[:, 1]
 y_pred = (y_prob_test >= best_thr).astype(int)
 
+# ============================= 9.1 集成模型详细评估 =============================
+logger.info("\n" + "="*60 + "\nENSEMBLE MODEL EVALUATION\n" + "="*60)
+logger.info(f"\n--- Ensemble Model Evaluation (Threshold: {best_thr:.3f}) ---")
+logger.info(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+logger.info(f"Precision: {precision_score(y_test, y_pred):.4f}")
+logger.info(f"Recall: {recall_score(y_test, y_pred):.4f}")
+logger.info(f"F1 Score: {f1_score(y_test, y_pred):.4f}")
+logger.info(f"ROC AUC: {roc_auc_score(y_test, y_prob_test):.4f}")
+logger.info("\nClassification Report:")
+logger.info(classification_report(y_test, y_pred))
+
+# 混淆矩阵
+cm = confusion_matrix(y_test, y_pred)
+logger.info("\nConfusion Matrix:")
+logger.info(f"True Negatives: {cm[0,0]}")
+logger.info(f"False Positives: {cm[0,1]}")
+logger.info(f"False Negatives: {cm[1,0]}")
+logger.info(f"True Positives: {cm[1,1]}")
+
+# 模型对比总结
+logger.info("\n" + "="*60 + "\nMODEL COMPARISON SUMMARY\n" + "="*60)
+logger.info(f"{'Model':<20} {'Accuracy':<12} {'Precision':<12} {'Recall':<12} {'F1 Score':<12} {'ROC AUC':<12}")
+logger.info("-" * 80)
+logger.info(f"{'LightGBM':<20} {accuracy_score(y_test, y_pred_lgb):<12.4f} {precision_score(y_test, y_pred_lgb):<12.4f} {recall_score(y_test, y_pred_lgb):<12.4f} {f1_score(y_test, y_pred_lgb):<12.4f} {roc_auc_score(y_test, y_prob_lgb):<12.4f}")
+logger.info(f"{'XGBoost':<20} {accuracy_score(y_test, y_pred_xgb):<12.4f} {precision_score(y_test, y_pred_xgb):<12.4f} {recall_score(y_test, y_pred_xgb):<12.4f} {f1_score(y_test, y_pred_xgb):<12.4f} {roc_auc_score(y_test, y_prob_xgb):<12.4f}")
+logger.info(f"{'Logistic Regression':<20} {accuracy_score(y_test, y_pred_lr):<12.4f} {precision_score(y_test, y_pred_lr):<12.4f} {recall_score(y_test, y_pred_lr):<12.4f} {f1_score(y_test, y_pred_lr):<12.4f} {roc_auc_score(y_test, y_prob_lr):<12.4f}")
+logger.info(f"{'Ensemble':<20} {accuracy_score(y_test, y_pred):<12.4f} {precision_score(y_test, y_pred):<12.4f} {recall_score(y_test, y_pred):<12.4f} {f1_score(y_test, y_pred):<12.4f} {roc_auc_score(y_test, y_prob_test):<12.4f}")
+
 def post_process(pred, df_raw):
     high_risk = (df_raw['OverTime'] == 'Yes') & (df_raw['MonthlyIncome'] < 3000) & (df_raw['YearsAtCompany'] < 2)
     pred[high_risk] = 1
@@ -201,17 +276,25 @@ X_test_raw = test_df.drop(columns=drop_cols, errors='ignore')
 X_test_raw = ultimate_features(X_test_raw)
 y_pred = post_process(y_pred, X_test_raw)
 
+# 后处理后评估
+logger.info("\n" + "="*60 + "\nPOST-PROCESSING EVALUATION\n" + "="*60)
+logger.info(f"\n--- After Post-Processing (Rule-based Adjustment) ---")
+logger.info(f"Accuracy: {accuracy_score(y_test, y_pred):.4f}")
+logger.info(f"Precision: {precision_score(y_test, y_pred):.4f}")
+logger.info(f"Recall: {recall_score(y_test, y_pred):.4f}")
+logger.info(f"F1 Score: {f1_score(y_test, y_pred):.4f}")
+logger.info("\nConfusion Matrix (After Post-Processing):")
+cm_post = confusion_matrix(y_test, y_pred)
+logger.info(f"True Negatives: {cm_post[0,0]}")
+logger.info(f"False Positives: {cm_post[0,1]}")
+logger.info(f"False Negatives: {cm_post[1,0]}")
+logger.info(f"True Positives: {cm_post[1,1]}")
+
 # ============================= 10. 结果保存 =============================
 submission = pd.DataFrame({'Attrition': y_pred})
 submission_path = os.path.join(DATA_DIR, 'submission_ultimate.csv')
 submission.to_csv(submission_path, index=False)
 logger.info(f"Predictions saved to {submission_path}")
-
-if y_test is not None:
-    acc = accuracy_score(y_test, y_pred)
-    f1 = f1_score(y_test, y_pred)
-    logger.info(f"FINAL TEST ACCURACY: {acc:.4f} ({acc:.1%})")
-    logger.info(f"FINAL F1 SCORE: {f1:.4f}")
 
 # ============================= 11. 可视化 =============================
 # 特征重要性

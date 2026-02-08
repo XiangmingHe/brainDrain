@@ -1,0 +1,262 @@
+2026-02-07 09:28:02,554 - train - INFO - Training started at 2026-02-07 09:28:02
+2026-02-07 09:28:02,568 - train - INFO - Train data loaded: (1100, 31), Test data loaded: (350, 31)
+2026-02-07 09:28:02,619 - train - INFO - 
+============================================================
+SURVIVAL ANALYSIS (Cox PH Model)
+============================================================
+2026-02-07 09:28:02,622 - train - INFO -                             Results: PHReg
+=======================================================================
+Model:                     PH Reg               Sample size:       1100
+Dependent variable:        YearsAtCompany       Num. events:       178 
+Ties:                      Breslow                                     
+-----------------------------------------------------------------------
+                  log HR log HR SE   HR      t    P>|t|  [0.025  0.975]
+-----------------------------------------------------------------------
+Age              -0.0585    0.0118 0.9432 -4.9515 0.0000 0.9216  0.9653
+MonthlyIncome    -0.0002    0.0000 0.9998 -5.8487 0.0000 0.9998  0.9999
+OverTime          1.8491    0.3718 6.3543  4.9732 0.0000 3.0660 13.1693
+BusinessTravel    0.5542    0.2104 1.7406  2.6343 0.0084 1.1524  2.6289
+SatisfactionMean -0.5684    0.1132 0.5664 -5.0201 0.0000 0.4537  0.7072
+OT_Travel        -0.5037    0.2778 0.6043 -1.8132 0.0698 0.3506  1.0416
+=======================================================================
+Confidence intervals are for the hazard ratios
+2026-02-07 09:28:02,652 - train - INFO - RiskScore added! Train mean: -3.9067, Test mean: -3.8536
+2026-02-07 09:28:02,690 - train - INFO - Final feature dim: 48
+2026-02-07 09:28:03,201 - train - INFO - After SMOTE: (1844, 48), Positive ratio: 0.500
+2026-02-07 09:28:08,480 - train - INFO - Best LGB Params: {'learning_rate': 0.01, 'max_depth': 5, 'n_estimators': 200}
+2026-02-07 09:28:11,693 - train - INFO - Best XGB Params: {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100}
+2026-02-07 09:28:12,345 - train - INFO - Best Threshold (F1): 0.440 | Val F1: 0.9297
+2026-02-07 09:28:12,368 - train - INFO - Predictions saved to E:\Test-code\HR-Project\data\submission_ultimate.csv
+2026-02-07 09:28:12,372 - train - INFO - FINAL TEST ACCURACY: 0.8543 (85.4%)
+2026-02-07 09:28:12,373 - train - INFO - FINAL F1 SCORE: 0.5321
+2026-02-07 09:28:13,352 - train - INFO - Feature importance saved to E:\Test-code\HR-Project\data\fit\feature_importance.png
+2026-02-07 09:28:13,706 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_lgb.png
+2026-02-07 09:28:14,048 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_xgb.png
+2026-02-07 09:28:14,592 - train - INFO - Threshold tuning plot saved: E:\Test-code\HR-Project\data\fit\threshold_tuning.png
+2026-02-07 09:28:14,926 - train - INFO - True vs Predicted plot saved to E:\Test-code\HR-Project\data\fit\true_vs_pred.png
+2026-02-07 09:28:14,926 - train - INFO - Training completed at 2026-02-07 09:28:14
+2026-02-07 09:28:46,525 - train - INFO - Training started at 2026-02-07 09:28:46
+2026-02-07 09:28:46,535 - train - INFO - Train data loaded: (1100, 31), Test data loaded: (350, 31)
+2026-02-07 09:28:46,583 - train - INFO - 
+============================================================
+SURVIVAL ANALYSIS (Cox PH Model)
+============================================================
+2026-02-07 09:28:46,585 - train - INFO -                             Results: PHReg
+=======================================================================
+Model:                     PH Reg               Sample size:       1100
+Dependent variable:        YearsAtCompany       Num. events:       178 
+Ties:                      Breslow                                     
+-----------------------------------------------------------------------
+                  log HR log HR SE   HR      t    P>|t|  [0.025  0.975]
+-----------------------------------------------------------------------
+Age              -0.0585    0.0118 0.9432 -4.9515 0.0000 0.9216  0.9653
+MonthlyIncome    -0.0002    0.0000 0.9998 -5.8487 0.0000 0.9998  0.9999
+OverTime          1.8491    0.3718 6.3543  4.9732 0.0000 3.0660 13.1693
+BusinessTravel    0.5542    0.2104 1.7406  2.6343 0.0084 1.1524  2.6289
+SatisfactionMean -0.5684    0.1132 0.5664 -5.0201 0.0000 0.4537  0.7072
+OT_Travel        -0.5037    0.2778 0.6043 -1.8132 0.0698 0.3506  1.0416
+=======================================================================
+Confidence intervals are for the hazard ratios
+2026-02-07 09:28:46,606 - train - INFO - RiskScore added! Train mean: -3.9067, Test mean: -3.8536
+2026-02-07 09:28:46,641 - train - INFO - Final feature dim: 48
+2026-02-07 09:28:46,867 - train - INFO - After SMOTE: (1844, 48), Positive ratio: 0.500
+2026-02-07 09:28:52,347 - train - INFO - Best LGB Params: {'learning_rate': 0.01, 'max_depth': 5, 'n_estimators': 200}
+2026-02-07 09:28:55,741 - train - INFO - Best XGB Params: {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100}
+2026-02-07 09:28:56,421 - train - INFO - Best Threshold (F1): 0.440 | Val F1: 0.9297
+2026-02-07 09:28:56,446 - train - INFO - Predictions saved to E:\Test-code\HR-Project\data\submission_ultimate.csv
+2026-02-07 09:28:56,449 - train - INFO - FINAL TEST ACCURACY: 0.8543 (85.4%)
+2026-02-07 09:28:56,450 - train - INFO - FINAL F1 SCORE: 0.5321
+2026-02-07 09:28:57,393 - train - INFO - Feature importance saved to E:\Test-code\HR-Project\data\fit\feature_importance.png
+2026-02-07 09:28:57,775 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_lgb.png
+2026-02-07 09:28:58,160 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_xgb.png
+2026-02-07 09:28:58,677 - train - INFO - Threshold tuning plot saved: E:\Test-code\HR-Project\data\fit\threshold_tuning.png
+2026-02-07 09:28:58,990 - train - INFO - True vs Predicted plot saved to E:\Test-code\HR-Project\data\fit\true_vs_pred.png
+2026-02-07 09:28:58,990 - train - INFO - Training completed at 2026-02-07 09:28:58
+2026-02-07 09:28:59,018 - train - INFO - Model artifacts saved to model/.
+2026-02-07 10:05:59,492 - train - INFO - Training started at 2026-02-07 10:05:59
+2026-02-07 10:05:59,524 - train - INFO - Train data loaded: (1100, 31), Test data loaded: (350, 31)
+2026-02-07 10:05:59,577 - train - INFO - 
+============================================================
+SURVIVAL ANALYSIS (Cox PH Model)
+============================================================
+2026-02-07 10:05:59,581 - train - INFO -                             Results: PHReg
+=======================================================================
+Model:                     PH Reg               Sample size:       1100
+Dependent variable:        YearsAtCompany       Num. events:       178 
+Ties:                      Breslow                                     
+-----------------------------------------------------------------------
+                  log HR log HR SE   HR      t    P>|t|  [0.025  0.975]
+-----------------------------------------------------------------------
+Age              -0.0585    0.0118 0.9432 -4.9515 0.0000 0.9216  0.9653
+MonthlyIncome    -0.0002    0.0000 0.9998 -5.8487 0.0000 0.9998  0.9999
+OverTime          1.8491    0.3718 6.3543  4.9732 0.0000 3.0660 13.1693
+BusinessTravel    0.5542    0.2104 1.7406  2.6343 0.0084 1.1524  2.6289
+SatisfactionMean -0.5684    0.1132 0.5664 -5.0201 0.0000 0.4537  0.7072
+OT_Travel        -0.5037    0.2778 0.6043 -1.8132 0.0698 0.3506  1.0416
+=======================================================================
+Confidence intervals are for the hazard ratios
+2026-02-07 10:05:59,600 - train - INFO - RiskScore added! Train mean: -3.9067, Test mean: -3.8536
+2026-02-07 10:05:59,637 - train - INFO - Final feature dim: 48
+2026-02-07 10:06:01,696 - train - INFO - After SMOTE: (1844, 48), Positive ratio: 0.500
+2026-02-07 10:06:09,160 - train - INFO - Best LGB Params: {'learning_rate': 0.01, 'max_depth': 5, 'n_estimators': 200}
+2026-02-07 10:06:12,411 - train - INFO - Best XGB Params: {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100}
+2026-02-07 10:06:13,699 - train - INFO - Best Threshold (F1): 0.510 | Val F1: 0.9213
+2026-02-07 10:06:13,725 - train - INFO - Predictions saved to E:\Test-code\HR-Project\data\submission_ultimate.csv
+2026-02-07 10:06:13,730 - train - INFO - FINAL TEST ACCURACY: 0.8571 (85.7%)
+2026-02-07 10:06:13,730 - train - INFO - FINAL F1 SCORE: 0.5000
+2026-02-07 10:06:14,718 - train - INFO - Feature importance saved to E:\Test-code\HR-Project\data\fit\feature_importance.png
+2026-02-07 10:06:15,039 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_lgb.png
+2026-02-07 10:06:15,451 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_xgb.png
+2026-02-07 10:06:15,988 - train - INFO - Threshold tuning plot saved: E:\Test-code\HR-Project\data\fit\threshold_tuning.png
+2026-02-07 10:06:16,377 - train - INFO - True vs Predicted plot saved to E:\Test-code\HR-Project\data\fit\true_vs_pred.png
+2026-02-07 10:06:16,377 - train - INFO - Training completed at 2026-02-07 10:06:16
+2026-02-07 10:06:36,930 - train - INFO - Training started at 2026-02-07 10:06:36
+2026-02-07 10:06:36,940 - train - INFO - Train data loaded: (1100, 31), Test data loaded: (350, 31)
+2026-02-07 10:06:36,978 - train - INFO - 
+============================================================
+SURVIVAL ANALYSIS (Cox PH Model)
+============================================================
+2026-02-07 10:06:36,981 - train - INFO -                             Results: PHReg
+=======================================================================
+Model:                     PH Reg               Sample size:       1100
+Dependent variable:        YearsAtCompany       Num. events:       178 
+Ties:                      Breslow                                     
+-----------------------------------------------------------------------
+                  log HR log HR SE   HR      t    P>|t|  [0.025  0.975]
+-----------------------------------------------------------------------
+Age              -0.0585    0.0118 0.9432 -4.9515 0.0000 0.9216  0.9653
+MonthlyIncome    -0.0002    0.0000 0.9998 -5.8487 0.0000 0.9998  0.9999
+OverTime          1.8491    0.3718 6.3543  4.9732 0.0000 3.0660 13.1693
+BusinessTravel    0.5542    0.2104 1.7406  2.6343 0.0084 1.1524  2.6289
+SatisfactionMean -0.5684    0.1132 0.5664 -5.0201 0.0000 0.4537  0.7072
+OT_Travel        -0.5037    0.2778 0.6043 -1.8132 0.0698 0.3506  1.0416
+=======================================================================
+Confidence intervals are for the hazard ratios
+2026-02-07 10:06:36,999 - train - INFO - RiskScore added! Train mean: -3.9067, Test mean: -3.8536
+2026-02-07 10:06:37,033 - train - INFO - Final feature dim: 48
+2026-02-07 10:06:38,616 - train - INFO - After SMOTE: (1844, 48), Positive ratio: 0.500
+2026-02-07 10:06:46,053 - train - INFO - Best LGB Params: {'learning_rate': 0.01, 'max_depth': 5, 'n_estimators': 200}
+2026-02-07 10:06:49,430 - train - INFO - Best XGB Params: {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100}
+2026-02-07 10:06:50,671 - train - INFO - Best Threshold (F1): 0.510 | Val F1: 0.9213
+2026-02-07 10:06:50,693 - train - INFO - Predictions saved to E:\Test-code\HR-Project\data\submission_ultimate.csv
+2026-02-07 10:06:50,698 - train - INFO - FINAL TEST ACCURACY: 0.8571 (85.7%)
+2026-02-07 10:06:50,698 - train - INFO - FINAL F1 SCORE: 0.5000
+2026-02-07 10:06:51,519 - train - INFO - Feature importance saved to E:\Test-code\HR-Project\data\fit\feature_importance.png
+2026-02-07 10:06:51,827 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_lgb.png
+2026-02-07 10:06:52,239 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_xgb.png
+2026-02-07 10:06:52,714 - train - INFO - Threshold tuning plot saved: E:\Test-code\HR-Project\data\fit\threshold_tuning.png
+2026-02-07 10:06:53,004 - train - INFO - True vs Predicted plot saved to E:\Test-code\HR-Project\data\fit\true_vs_pred.png
+2026-02-07 10:06:53,004 - train - INFO - Training completed at 2026-02-07 10:06:53
+2026-02-07 10:06:53,037 - train - INFO - Model artifacts saved to model/.
+2026-02-07 10:16:27,117 - train - INFO - Training started at 2026-02-07 10:16:27
+2026-02-07 10:16:27,127 - train - INFO - Train data loaded: (1100, 31), Test data loaded: (350, 31)
+2026-02-07 10:16:27,165 - train - INFO - 
+============================================================
+SURVIVAL ANALYSIS (Cox PH Model)
+============================================================
+2026-02-07 10:16:27,167 - train - INFO -                             Results: PHReg
+=======================================================================
+Model:                     PH Reg               Sample size:       1100
+Dependent variable:        YearsAtCompany       Num. events:       178 
+Ties:                      Breslow                                     
+-----------------------------------------------------------------------
+                  log HR log HR SE   HR      t    P>|t|  [0.025  0.975]
+-----------------------------------------------------------------------
+Age              -0.0585    0.0118 0.9432 -4.9515 0.0000 0.9216  0.9653
+MonthlyIncome    -0.0002    0.0000 0.9998 -5.8487 0.0000 0.9998  0.9999
+OverTime          1.8491    0.3718 6.3543  4.9732 0.0000 3.0660 13.1693
+BusinessTravel    0.5542    0.2104 1.7406  2.6343 0.0084 1.1524  2.6289
+SatisfactionMean -0.5684    0.1132 0.5664 -5.0201 0.0000 0.4537  0.7072
+OT_Travel        -0.5037    0.2778 0.6043 -1.8132 0.0698 0.3506  1.0416
+=======================================================================
+Confidence intervals are for the hazard ratios
+2026-02-07 10:16:27,186 - train - INFO - RiskScore added! Train mean: -3.9067, Test mean: -3.8536
+2026-02-07 10:16:27,219 - train - INFO - Final feature dim: 48
+2026-02-07 10:16:27,442 - train - INFO - After SMOTE: (1844, 48), Positive ratio: 0.500
+2026-02-07 10:16:31,778 - train - INFO - Best LGB Params: {'learning_rate': 0.01, 'max_depth': 5, 'n_estimators': 200}
+2026-02-07 10:16:35,642 - train - INFO - Best XGB Params: {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100}
+2026-02-07 10:16:36,282 - train - INFO - Best Threshold (F1): 0.440 | Val F1: 0.9297
+2026-02-07 10:16:36,304 - train - INFO - Predictions saved to E:\Test-code\HR-Project\data\submission_ultimate.csv
+2026-02-07 10:16:36,308 - train - INFO - FINAL TEST ACCURACY: 0.8543 (85.4%)
+2026-02-07 10:16:36,308 - train - INFO - FINAL F1 SCORE: 0.5321
+2026-02-07 10:16:37,198 - train - INFO - Feature importance saved to E:\Test-code\HR-Project\data\fit\feature_importance.png
+2026-02-07 10:16:37,537 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_lgb.png
+2026-02-07 10:16:37,904 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_xgb.png
+2026-02-07 10:16:38,446 - train - INFO - Threshold tuning plot saved: E:\Test-code\HR-Project\data\fit\threshold_tuning.png
+2026-02-07 10:16:38,779 - train - INFO - True vs Predicted plot saved to E:\Test-code\HR-Project\data\fit\true_vs_pred.png
+2026-02-07 10:16:38,779 - train - INFO - Training completed at 2026-02-07 10:16:38
+2026-02-07 10:16:54,368 - train - INFO - Training started at 2026-02-07 10:16:54
+2026-02-07 10:16:54,378 - train - INFO - Train data loaded: (1100, 31), Test data loaded: (350, 31)
+2026-02-07 10:16:54,426 - train - INFO - 
+============================================================
+SURVIVAL ANALYSIS (Cox PH Model)
+============================================================
+2026-02-07 10:16:54,429 - train - INFO -                             Results: PHReg
+=======================================================================
+Model:                     PH Reg               Sample size:       1100
+Dependent variable:        YearsAtCompany       Num. events:       178 
+Ties:                      Breslow                                     
+-----------------------------------------------------------------------
+                  log HR log HR SE   HR      t    P>|t|  [0.025  0.975]
+-----------------------------------------------------------------------
+Age              -0.0585    0.0118 0.9432 -4.9515 0.0000 0.9216  0.9653
+MonthlyIncome    -0.0002    0.0000 0.9998 -5.8487 0.0000 0.9998  0.9999
+OverTime          1.8491    0.3718 6.3543  4.9732 0.0000 3.0660 13.1693
+BusinessTravel    0.5542    0.2104 1.7406  2.6343 0.0084 1.1524  2.6289
+SatisfactionMean -0.5684    0.1132 0.5664 -5.0201 0.0000 0.4537  0.7072
+OT_Travel        -0.5037    0.2778 0.6043 -1.8132 0.0698 0.3506  1.0416
+=======================================================================
+Confidence intervals are for the hazard ratios
+2026-02-07 10:16:54,449 - train - INFO - RiskScore added! Train mean: -3.9067, Test mean: -3.8536
+2026-02-07 10:16:54,482 - train - INFO - Final feature dim: 48
+2026-02-07 10:16:54,686 - train - INFO - After SMOTE: (1844, 48), Positive ratio: 0.500
+2026-02-07 10:16:59,151 - train - INFO - Best LGB Params: {'learning_rate': 0.01, 'max_depth': 5, 'n_estimators': 200}
+2026-02-07 10:17:02,716 - train - INFO - Best XGB Params: {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100}
+2026-02-07 10:17:03,387 - train - INFO - Best Threshold (F1): 0.440 | Val F1: 0.9297
+2026-02-07 10:17:03,411 - train - INFO - Predictions saved to E:\Test-code\HR-Project\data\submission_ultimate.csv
+2026-02-07 10:17:03,415 - train - INFO - FINAL TEST ACCURACY: 0.8543 (85.4%)
+2026-02-07 10:17:03,415 - train - INFO - FINAL F1 SCORE: 0.5321
+2026-02-07 10:17:04,306 - train - INFO - Feature importance saved to E:\Test-code\HR-Project\data\fit\feature_importance.png
+2026-02-07 10:17:04,656 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_lgb.png
+2026-02-07 10:17:04,664 - train - INFO - Training started at 2026-02-07 10:17:04
+2026-02-07 10:17:04,673 - train - INFO - Train data loaded: (1100, 31), Test data loaded: (350, 31)
+2026-02-07 10:17:04,719 - train - INFO - 
+============================================================
+SURVIVAL ANALYSIS (Cox PH Model)
+============================================================
+2026-02-07 10:17:04,721 - train - INFO -                             Results: PHReg
+=======================================================================
+Model:                     PH Reg               Sample size:       1100
+Dependent variable:        YearsAtCompany       Num. events:       178 
+Ties:                      Breslow                                     
+-----------------------------------------------------------------------
+                  log HR log HR SE   HR      t    P>|t|  [0.025  0.975]
+-----------------------------------------------------------------------
+Age              -0.0585    0.0118 0.9432 -4.9515 0.0000 0.9216  0.9653
+MonthlyIncome    -0.0002    0.0000 0.9998 -5.8487 0.0000 0.9998  0.9999
+OverTime          1.8491    0.3718 6.3543  4.9732 0.0000 3.0660 13.1693
+BusinessTravel    0.5542    0.2104 1.7406  2.6343 0.0084 1.1524  2.6289
+SatisfactionMean -0.5684    0.1132 0.5664 -5.0201 0.0000 0.4537  0.7072
+OT_Travel        -0.5037    0.2778 0.6043 -1.8132 0.0698 0.3506  1.0416
+=======================================================================
+Confidence intervals are for the hazard ratios
+2026-02-07 10:17:04,744 - train - INFO - RiskScore added! Train mean: -3.9067, Test mean: -3.8536
+2026-02-07 10:17:04,783 - train - INFO - Final feature dim: 48
+2026-02-07 10:17:04,999 - train - INFO - After SMOTE: (1844, 48), Positive ratio: 0.500
+2026-02-07 10:17:05,040 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_xgb.png
+2026-02-07 10:17:06,128 - train - INFO - Threshold tuning plot saved: E:\Test-code\HR-Project\data\fit\threshold_tuning.png
+2026-02-07 10:17:06,807 - train - INFO - True vs Predicted plot saved to E:\Test-code\HR-Project\data\fit\true_vs_pred.png
+2026-02-07 10:17:06,807 - train - INFO - Training completed at 2026-02-07 10:17:06
+2026-02-07 10:17:11,378 - train - INFO - Best LGB Params: {'learning_rate': 0.01, 'max_depth': 5, 'n_estimators': 200}
+2026-02-07 10:17:14,045 - train - INFO - Best XGB Params: {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 100}
+2026-02-07 10:17:14,686 - train - INFO - Best Threshold (F1): 0.440 | Val F1: 0.9297
+2026-02-07 10:17:14,710 - train - INFO - Predictions saved to E:\Test-code\HR-Project\data\submission_ultimate.csv
+2026-02-07 10:17:14,714 - train - INFO - FINAL TEST ACCURACY: 0.8543 (85.4%)
+2026-02-07 10:17:14,714 - train - INFO - FINAL F1 SCORE: 0.5321
+2026-02-07 10:17:15,590 - train - INFO - Feature importance saved to E:\Test-code\HR-Project\data\fit\feature_importance.png
+2026-02-07 10:17:15,912 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_lgb.png
+2026-02-07 10:17:16,249 - train - INFO - Grid search plot saved: E:\Test-code\HR-Project\data\fit\grid_search_xgb.png
+2026-02-07 10:17:16,771 - train - INFO - Threshold tuning plot saved: E:\Test-code\HR-Project\data\fit\threshold_tuning.png
+2026-02-07 10:17:17,081 - train - INFO - True vs Predicted plot saved to E:\Test-code\HR-Project\data\fit\true_vs_pred.png
+2026-02-07 10:17:17,081 - train - INFO - Training completed at 2026-02-07 10:17:17
+2026-02-07 10:17:17,111 - train - INFO - Model artifacts saved to model/.

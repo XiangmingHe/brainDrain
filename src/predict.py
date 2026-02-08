@@ -2,6 +2,11 @@ import pandas as pd
 import numpy as np
 import joblib
 import os
+import sys
+
+# 添加项目根目录到Python路径
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 from util.commonUtil import get_data_source
 from util.logUtil import get_logger
 
@@ -37,6 +42,13 @@ def predict(test_path):
     drop_cols = ['EmployeeNumber', 'Over18', 'StandardHours']
     X_test = X_test.drop(columns=drop_cols, errors='ignore')
 
+    # 计算RiskScore（与训练一致）
+    X_test_cox = X_test.copy()
+    X_test_cox['OverTime'] = X_test_cox['OverTime'].map({'Yes': 1, 'No': 0}).fillna(0)
+    X_test_cox['BusinessTravel'] = X_test_cox['BusinessTravel'].map({'Travel_Frequently': 2, 'Travel_Rarely': 1, 'Non-Travel': 0}).fillna(1)
+    X_test_cox['OT_Travel'] = X_test_cox['OverTime'] * X_test_cox['BusinessTravel']
+    X_test_cox['SatisfactionMean'] = X_test_cox[['EnvironmentSatisfaction', 'JobSatisfaction', 'RelationshipSatisfaction']].mean(axis=1)
+    
     # 特征工程（与训练一致）
     def ultimate_features(df):
         df = df.copy()
@@ -52,6 +64,27 @@ def predict(test_path):
         return df
 
     X_test = ultimate_features(X_test)
+
+    # 重新计算RiskScore（简化版本，使用固定系数）
+    # 注意：这里使用了训练时的系数，实际应用中应该保存Cox模型
+    cox_coeffs = {
+        'Age': -0.0585,
+        'MonthlyIncome': -0.0002,
+        'OverTime': 1.8491,
+        'BusinessTravel': 0.5542,
+        'SatisfactionMean': -0.5684,
+        'OT_Travel': -0.5037
+    }
+    
+    # 计算RiskScore
+    X_test['RiskScore'] = (
+        X_test_cox['Age'] * cox_coeffs['Age'] +
+        X_test_cox['MonthlyIncome'] * cox_coeffs['MonthlyIncome'] +
+        X_test_cox['OverTime'] * cox_coeffs['OverTime'] +
+        X_test_cox['BusinessTravel'] * cox_coeffs['BusinessTravel'] +
+        X_test_cox['SatisfactionMean'] * cox_coeffs['SatisfactionMean'] +
+        X_test_cox['OT_Travel'] * cox_coeffs['OT_Travel']
+    )
 
     cat_cols = ['Department', 'EducationField', 'Gender', 'JobRole', 'MaritalStatus']
     interaction_cols = ['MonthlyIncome', 'TotalWorkingYears', 'Age', 'DistanceFromHome']
